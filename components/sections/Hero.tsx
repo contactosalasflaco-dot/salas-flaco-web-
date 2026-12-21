@@ -1,41 +1,39 @@
 import { SITE } from "@/lib/site";
-import PlayerControls from "@/components/ui/PlayerControls";
+import SwingingFigures from "@/components/art/SwingingFigures";
+import MouseParallax from "@/components/art/MouseParallax";
 
 /**
- * Solo el nombre, centrado sobre el fondo granulado.
- * En mobile el nombre se parte en dos líneas y entre medio
- * van los controles de reproductor estilo crayón.
+ * Home: los tres personajes columpiándose desde arriba
+ * (los de los extremos llevan a Shows y Merch) + el nombre.
+ *
+ * Mobile: la ilustración se ajusta para entrar entera en la
+ * pantalla (ancho o alto, lo que limite primero) y el nombre
+ * va abajo a la izquierda, en el hueco libre de la ilustración.
+ * Desktop: nombre a la izquierda, personajes a la derecha,
+ * ocupando todo el alto.
  */
 export default function Hero() {
   const [first, ...rest] = SITE.name.split(" ");
   const second = rest.join(" ");
 
   return (
-    <section className="relative flex h-[100svh] flex-col items-center justify-center px-6 text-center">
-      <h1
-        className="flex -rotate-1 flex-col items-center gap-5 text-5xl text-[var(--color-circus-yellow)] md:block md:text-7xl lg:text-8xl"
-        style={{ fontFamily: "var(--font-crayon)", filter: "url(#paint-wobble)" }}
-      >
-        {/* Desktop: nombre entero en una línea */}
-        <span className="hidden md:inline">{SITE.name}</span>
+    <section className="relative flex h-[100svh] justify-center overflow-hidden md:items-stretch md:gap-[5vw]">
+      <MouseParallax />
 
-        {/* Mobile: Salas / controles / Flaco */}
-        <span className="md:hidden">{first}</span>
-        <PlayerControls className="md:hidden" />
-        <span className="md:hidden">{second}</span>
-      </h1>
-
-      {/* Desktop: controles debajo del nombre */}
-      <div className="mt-10 hidden md:block">
-        <PlayerControls />
+      {/* Personajes colgando desde el borde superior */}
+      <div className="scene-enter relative z-[1] shrink-0 md:order-2 md:h-full">
+        <SwingingFigures className="w-[min(100vw,56.25svh)] md:h-full md:w-auto" />
       </div>
 
-      {/* Crédito del desarrollador — solo mobile.
-          Posición absoluta: no empuja el bloque central hacia arriba.
-          Queda justo por encima de los dientes de abajo (~27vw de alto). */}
-      <p className="absolute bottom-[30vw] left-1/2 -translate-x-1/2 text-[10px] text-black md:hidden">
-        dev @josessoria
-      </p>
+      {/* Nombre: dos líneas en mobile, una en desktop */}
+      <h1
+        className="depth boil absolute bottom-[9svh] left-[6vw] z-10 flex -rotate-2 flex-col text-4xl leading-tight text-[var(--color-circus-yellow)] md:static md:order-1 md:-rotate-1 md:flex-row md:gap-[0.3em] md:self-center md:text-5xl lg:text-6xl xl:text-7xl"
+        style={{ fontFamily: "var(--font-crayon)", "--d": 8 } as React.CSSProperties}
+      >
+        <span>{first}</span>
+        <span>{second}</span>
+      </h1>
+
     </section>
   );
 }

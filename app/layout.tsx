@@ -10,9 +10,9 @@ const crayon = Rock_Salt({
   display: "swap",
 });
 import SmoothScroll from "@/components/art/SmoothScroll";
-import TeethTop from "@/components/art/TeethTop";
-import TeethBottom from "@/components/art/TeethBottom";
-import MouthGate from "@/components/art/MouthGate";
+import SceneGate from "@/components/art/SceneGate";
+import BellCursor from "@/components/art/BellCursor";
+import SoundToggle from "@/components/ui/SoundToggle";
 import CartDrawer from "@/components/ui/CartDrawer";
 import { SITE } from "@/lib/site";
 
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `La dentadura de ${SITE.name}`,
+        alt: SITE.name,
       },
     ],
   },
@@ -108,24 +108,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed="3" result="n" />
               <feDisplacementMap in="SourceGraphic" in2="n" scale="6" />
             </filter>
+            {/* "Nombre vivo": 3 versiones del mismo temblor con distinta
+                semilla; la animación .boil va saltando entre ellas como
+                dibujo animado cuadro por cuadro */}
+            {[3, 8, 15].map((seed, i) => (
+              <filter key={seed} id={`boil-${i + 1}`}>
+                <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="2" seed={seed} result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="7" />
+              </filter>
+            ))}
           </defs>
         </svg>
 
         <SmoothScroll />
-        <MouthGate />
-        {/* Telón con loader: oculta todo hasta que carguen las texturas */}
-        <div aria-hidden="true" className="mouth-curtain">
-          <div className="mouth-loader">
-            <div className="mouth-loader-ring" />
+        <SceneGate />
+        {/* Telón con loader: oculta todo hasta que carguen las ilustraciones */}
+        <div aria-hidden="true" className="scene-curtain">
+          {/* Telón de circo: dos paños que se abren + bambalina arriba */}
+          <div className="curtain-panel curtain-left" />
+          <div className="curtain-panel curtain-right" />
+          <div className="curtain-valance" />
+          <div className="scene-loader">
+            <div className="scene-loader-ring" />
             <span className="text-sm" style={{ fontFamily: "var(--font-crayon)" }}>
               cargando…
             </span>
           </div>
         </div>
-        <TeethTop />
-        <TeethBottom />
         <main>{children}</main>
         <CartDrawer />
+        <SoundToggle />
+        <BellCursor />
       </body>
     </html>
   );
