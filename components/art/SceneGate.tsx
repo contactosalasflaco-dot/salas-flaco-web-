@@ -21,7 +21,6 @@ const HERO = [
   "/escucha-texto.webp",
   "/jueguito-texto.webp",
   "/fondo.webp",
-  "/grain.webp",
 ];
 /* Lo que está más abajo (se ve recién al scrollear) */
 const BELOW = ["/la-familia-firma.webp", "/sol.webp"];

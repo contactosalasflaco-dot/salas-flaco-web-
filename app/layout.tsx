@@ -99,7 +99,7 @@ function ArtistJsonLd() {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className={`${crayon.variable} canvas-grain antialiased`}>
+      <body className={`${crayon.variable} antialiased`}>
         <ArtistJsonLd />
         {/* Filtro global: ondulación de pintura para titulares (uso: filter: url(#paint-wobble)) */}
         <svg aria-hidden="true" className="absolute h-0 w-0">
