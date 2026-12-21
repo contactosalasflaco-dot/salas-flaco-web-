@@ -73,3 +73,25 @@ export function jingle(pitch = 1, volume = 0.08) {
     ting(ac, at, base, volume * (1 - i * 0.18));
   }
 }
+
+/** "¡Pop!" de globo: ráfaga corta de ruido con un golpe grave. */
+export function pop(volume = 0.25) {
+  if (!isSoundOn()) return;
+  const ac = getCtx();
+  const now = ac.currentTime;
+  const len = Math.floor(ac.sampleRate * 0.12);
+  const buf = ac.createBuffer(1, len, ac.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  const band = ac.createBiquadFilter();
+  band.type = "bandpass";
+  band.frequency.value = 1400;
+  band.Q.value = 0.7;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(volume, now);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+  src.connect(band).connect(g).connect(ac.destination);
+  src.start(now);
+}

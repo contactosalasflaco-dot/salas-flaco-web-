@@ -125,10 +125,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Telón = cargador de página: no se abre hasta que carga todo (SceneGate) */}
         <div aria-hidden="true" className="scene-curtain">
           {/* Telón de circo: dos paños que se abren + bambalina arriba */}
-          <div className="curtain-panel curtain-left" />
-          <div className="curtain-panel curtain-right" />
+          <div className="curtain-panel curtain-left">
+            <span className="curtain-tassel" />
+          </div>
+          <div className="curtain-panel curtain-right">
+            <span className="curtain-tassel" />
+          </div>
+          <div className="curtain-valance-trim" />
           <div className="curtain-valance" />
           <div className="scene-loader">
+            <span className="boil text-3xl md:text-5xl" style={{ fontFamily: "var(--font-crayon)" }}>
+              {SITE.name}
+            </span>
             <div className="scene-loader-ring" />
             <span className="text-sm" style={{ fontFamily: "var(--font-crayon)" }}>
               cargando… <span id="scene-progress">0%</span>

@@ -19,6 +19,7 @@ const HERO = [
   "/escucha-texto.webp",
   "/jueguito-texto.webp",
   "/la-familia-firma.webp",
+  "/sol.webp",
 ];
 
 /** Descarga y decodifica una imagen; resuelve igual si falla. */
