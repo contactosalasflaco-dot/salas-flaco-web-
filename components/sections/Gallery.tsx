@@ -1,6 +1,6 @@
 import Reveal from "@/components/ui/Reveal";
 import ScrollSway from "@/components/ui/ScrollSway";
-import { GALLERY } from "@/data/gallery";
+import { GALLERY, GALLERY_SIZES } from "@/data/gallery";
 
 /**
  * Galería de fotos en cuadrícula de 2 columnas (celu y compu).
@@ -46,6 +46,8 @@ export default function Gallery() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={item.src}
+                        srcSet={item.small ? `${item.small} 540w, ${item.src} 1080w` : undefined}
+                        sizes={GALLERY_SIZES}
                         alt={item.alt}
                         loading="lazy"
                         decoding="async"

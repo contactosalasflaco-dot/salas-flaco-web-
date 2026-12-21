@@ -122,7 +122,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <SmoothScroll />
         <SceneGate />
-        {/* Telón con loader: oculta todo hasta que carguen las ilustraciones */}
+        {/* Telón = cargador de página: no se abre hasta que carga todo (SceneGate) */}
         <div aria-hidden="true" className="scene-curtain">
           {/* Telón de circo: dos paños que se abren + bambalina arriba */}
           <div className="curtain-panel curtain-left" />
@@ -131,7 +131,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="scene-loader">
             <div className="scene-loader-ring" />
             <span className="text-sm" style={{ fontFamily: "var(--font-crayon)" }}>
-              cargando…
+              cargando… <span id="scene-progress">0%</span>
             </span>
           </div>
         </div>
