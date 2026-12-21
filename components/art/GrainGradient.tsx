@@ -6,8 +6,10 @@
  * parpadeo muy leve (animaciones grain-jitter / film-flicker en globals.css).
  */
 export default function GrainGradient() {
+  /* Alto = pantalla "grande" + margen: en iPhone, al scrollear la barra
+     de Safari se esconde y con inset-0 quedaba una franja sin grano abajo */
   return (
-    <div aria-hidden="true" className="fixed inset-0 -z-10">
+    <div aria-hidden="true" className="fixed inset-x-0 top-0 -z-10 h-[calc(100lvh+160px)]">
       {/* Rojo circo pleno, sin gradiente */}
       <div className="absolute inset-0 bg-[var(--color-circus)]" />
 

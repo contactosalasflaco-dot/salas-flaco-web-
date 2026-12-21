@@ -32,6 +32,7 @@
 }
 
 html {
+  background-color: var(--color-circus);
   scroll-behavior: auto; /* Lenis se encarga del smooth scroll */
 }
 
@@ -250,7 +251,9 @@ html.scene-ready .scene-loader {
 .canvas-grain::after {
   content: "";
   position: fixed;
-  inset: 0;
+  /* 100lvh + margen: cubre también cuando Safari (iPhone) esconde su barra */
+  inset: 0 0 auto 0;
+  height: calc(100lvh + 160px);
   pointer-events: none;
   z-index: 100;
   opacity: 0.55;

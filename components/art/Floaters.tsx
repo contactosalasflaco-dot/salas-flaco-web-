@@ -49,7 +49,7 @@ function Shape({ kind, color }: { kind: Kind; color: string }) {
 
 export default function Floaters() {
   return (
-    <div aria-hidden="true" className="depth pointer-events-none fixed inset-0 z-0" style={{ "--d": -14 } as React.CSSProperties}>
+    <div aria-hidden="true" className="depth pointer-events-none fixed inset-x-0 top-0 z-0 h-[100lvh]" style={{ "--d": -14 } as React.CSSProperties}>
       {ITEMS.map((it, i) => (
         <span
           key={i}
