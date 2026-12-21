@@ -8,8 +8,10 @@ import { GALLERY, GALLERY_SIZES } from "@/data/gallery";
  * importante está descargado y listo (personajes, carteles, fotos
  * de la galería, firma del final y la tipografía), mostrando el
  * porcentaje. Cuando termina, agrega `scene-ready` al <html> y el
- * telón se abre. Red de seguridad: si algo tarda demasiado (conexión
- * muy lenta), abre igual a los 20 segundos.
+ * telón se abre. Con internet muy lento no hace esperar de más: si ya
+ * están los personajes y carteles (lo que se ve primero) y pasaron 6
+ * segundos, abre y la galería termina de bajar por detrás. Red de
+ * seguridad: abre igual a los 20 segundos.
  */
 const HERO = [
   "/columpio-1.webp",
@@ -18,9 +20,11 @@ const HERO = [
   "/merch-texto.webp",
   "/escucha-texto.webp",
   "/jueguito-texto.webp",
-  "/la-familia-firma.webp",
-  "/sol.webp",
+  "/fondo.webp",
+  "/grain.webp",
 ];
+/* Lo que está más abajo (se ve recién al scrollear) */
+const BELOW = ["/la-familia-firma.webp", "/sol.webp"];
 
 /** Descarga y decodifica una imagen; resuelve igual si falla. */
 function load(src: string, srcset?: string) {
@@ -54,10 +58,14 @@ export default function SceneGate() {
       document.documentElement.classList.add("scene-ready");
     };
 
-    const tasks: Promise<unknown>[] = [
+    const heroTasks: Promise<unknown>[] = [
       ...HERO.map((src) => load(src)),
-      ...GALLERY.filter((g) => g.src).map((g) => load(g.src, g.small ? `${g.small} 540w, ${g.src} 1080w` : undefined)),
       document.fonts?.ready ?? Promise.resolve(),
+    ];
+    const tasks: Promise<unknown>[] = [
+      ...heroTasks,
+      ...BELOW.map((src) => load(src)),
+      ...GALLERY.filter((g) => g.src).map((g) => load(g.src, g.small ? `${g.small} 540w, ${g.src} 1080w` : undefined)),
     ];
 
     let loaded = 0;
@@ -71,6 +79,9 @@ export default function SceneGate() {
     /* un mínimo con el telón cerrado para que se aprecie la apertura */
     const minClosed = new Promise((r) => setTimeout(r, 700));
     Promise.all([minClosed, ...tasks]).then(show);
+    /* internet lento: con lo de arriba listo, no esperar más de 6 s */
+    const slowCap = new Promise((r) => setTimeout(r, 6000));
+    Promise.all([slowCap, ...heroTasks]).then(show);
 
     const failsafe = setTimeout(show, 20000);
     return () => clearTimeout(failsafe);

@@ -461,9 +461,6 @@ html.bell-cursor *::after {
   animation: grain-jitter 0.6s steps(1) infinite;
 }
 
-.grain-jitter:nth-of-type(2) { animation-duration: 0.75s; animation-delay: -0.2s; }
-.grain-jitter:nth-of-type(3) { animation-duration: 0.9s; animation-delay: -0.4s; }
-.grain-jitter:nth-of-type(4) { animation-duration: 1.3s; animation-delay: -0.1s; }
 
 @keyframes film-flicker {
   0%, 100% { opacity: 0; }
