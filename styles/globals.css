@@ -37,7 +37,10 @@ html {
 }
 
 body {
-  background-color: var(--color-circus);
+  /* El rojo va en <html> (cubre también el rebote del scroll en iPhone).
+     body tiene que quedar transparente: si tiene fondo propio, tapa la
+     capa de grano animado (GrainGradient, z-index negativo). */
+  background-color: transparent;
   color: var(--color-circus-yellow);
   font-family: var(--font-body);
   overflow-x: hidden;
