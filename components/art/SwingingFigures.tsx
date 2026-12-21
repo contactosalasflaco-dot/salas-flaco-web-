@@ -27,7 +27,7 @@ const CANVAS_H = 1920;
 const ALBUM_URL = "https://open.spotify.com/intl-es/album/5dZP5lZbXwI1zcbf7fQTPq";
 const MERCH_URL = "https://lafamilia.ar/";
 /* TODO: link del jueguito. Mientras esté vacío, el cartel se ve pero no es clickeable */
-const JUEGUITO_URL = "";
+const JUEGUITO_URL = "https://elcircodemaximo.com/";
 
 type Box = [x0: number, y0: number, x1: number, y1: number];
 
@@ -186,8 +186,9 @@ function Swinger({ f }: { f: Figure }) {
           <a
             /* sin href (link pendiente) queda como cartel, no como link */
             href={f.link.href || undefined}
-            target={f.link.href ? "_blank" : undefined}
-            rel={f.link.href ? "noopener noreferrer" : undefined}
+            /* links de afuera en pestaña nueva; el jueguito en la misma */
+            target={f.link.href?.startsWith("http") ? "_blank" : undefined}
+            rel={f.link.href?.startsWith("http") ? "noopener noreferrer" : undefined}
             aria-label={f.link.href ? f.link.ariaLabel : undefined}
             aria-hidden={f.link.href ? undefined : true}
             className="swing-link pointer-events-auto absolute rounded-[40%]"
