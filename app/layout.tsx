@@ -51,7 +51,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: SITE.name,
+        alt: `${SITE.name}: personajes colgando de sogas sobre cascabeles dorados`,
       },
     ],
   },
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1e1712",
+  themeColor: "#850706",
 };
 
 /** JSON-LD del artista para buscadores. */

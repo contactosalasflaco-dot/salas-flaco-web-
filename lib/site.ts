@@ -8,7 +8,7 @@ export const ONLY_HOME = true;
 export const SITE = {
   name: "Salas Flaco",
   tagline: "Una pintura viva. Música que se mira, arte que suena.",
-  description: "Salas Flaco web oficial. Fechas de shows, entradas y merch oficial.",
+  description: "Salas Flaco web oficial. Escuchá el álbum, mirá la galería y conseguí el merch.",
   url: "https://salasflaco.com",
   locale: "es_AR",
 };
